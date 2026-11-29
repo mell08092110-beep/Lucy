@@ -3,8 +3,7 @@ import os
 from openai import OpenAI
 
 app = Flask(__name__)
-client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
-
+client = OpenAI(api_key=os.environ.get("GROQ_API_KEY"), base_url="https://api.groq.com/openai/v1")
 HTML = """
 <!DOCTYPE html>
 <html>
@@ -37,7 +36,7 @@ def home():
 def chat():
     user_msg = request.json.get('message','')
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="llama-3.3-70b-versatile",
         messages=[
             {"role": "system", "content": "Você é a Lucy, uma assistente pessoal brasileira, carinhosa e prestativa."},
             {"role": "user", "content": user_msg}
