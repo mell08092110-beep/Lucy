@@ -134,8 +134,8 @@ function setTema(cor){
 document.documentElement.style.setProperty('--tema',cor);localStorage.setItem('lucy_tema',cor);}
  function toggleDark(){
   document.body.classList.toggle('dark');
-  localStorage.setItem('lucy_dark',document.body.classList.contains('dark'));
-}
+  localStorage.setItem('lucy_dark',document.body.classList.contains('dark'));}
+
 let temaSalvo=localStorage.getItem('lucy_tema');
 if(temaSalvo) setTema(temaSalvo);
 if(localStorage.getItem('lucy_dark')==='true') document.body.classList.add('dark');
