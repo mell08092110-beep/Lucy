@@ -131,15 +131,11 @@ function novaConversa(){
   addMsg('Oi! Sou a Lucy. Como posso te ajudar hoje?','lucy');
 }
 function setTema(cor){
-  document.documentElement.style.setProperty('--tema',cor);
-  localStorage.setItem('lucy_tema',cor);
-}
-function toggleDark(){
+ function toggleDark(){
   document.body.classList.toggle('dark');
   localStorage.setItem('lucy_dark',document.body.classList.contains('dark'));
 }
 let temaSalvo=localStorage.getItem('lucy_tema');
-if(let temaSalvo=localStorage.getItem('lucy_tema');
 if(temaSalvo) setTema(temaSalvo);
 if(localStorage.getItem('lucy_dark')==='true') document.body.classList.add('dark');
 renderHistory();
@@ -166,4 +162,4 @@ def chat():
     return jsonify({"reply": response.choices[0].message.content})
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000))) 
