@@ -43,7 +43,7 @@ body.dark .input-area{border-color:#333}
 #msg{flex:1;padding:12px;border-radius:24px;border:1px solid #ccc;background:var(--bg);color:var(--txt);outline:none}
 .send{background:var(--tema);color:white;border:none;padding:0 22px;border-radius:24px;cursor:pointer}
 .menuBtn{display:none;background:none;border:none;font-size:22px;color:var(--txt);cursor:pointer}
-@media(max-width:700px){.sidebar{position:fixed;left:-270px;top:0;bottom:0;transition:.3s}.sidebar.open{left:0;box-shadow:2px 0 10px rgba(0,0,0,.2)} .menuBtn{display:block}.msg{max-width:88%}}
+@media(max-width:700px){.sidebar{position:fixed;left:-270px;top:57px;bottom:0;transition:.3s}.sidebar.open{left:0;box-shadow:2px 0 10px rgba(0,0,0,.2)} .menuBtn{display:block}.msg{max-width:88%}}
 </style>
 </head>
 <body><div class="mandala">
