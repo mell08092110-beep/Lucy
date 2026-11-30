@@ -21,6 +21,7 @@ body{background:var(--bg);color:var(--txt);height:100dvh;display:flex;overflow:h
 .mandala svg{width:1200px;height:1200px}
 @keyframes girar{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .sidebar{width:260px;background:var(--card);border-right:1px solid #ddd;padding:16px;display:flex;flex-direction:column;gap:12px;z-index:2;position:relative}
+@media(max-width:768px){.sidebar{display:none}}
 body.dark .sidebar{border-color:#333}
 .logo{font-size:28px;font-weight:bold;color:var(--tema)}
 .btn{padding:10px;border:none;border-radius:10px;background:var(--tema);color:white;cursor:pointer}
