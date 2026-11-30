@@ -132,6 +132,7 @@ function novaConversa(){
   addMsg('Oi! Sou a Lucy. Como posso te ajudar hoje?','lucy');
 }
 function setTema(cor){
+document.documentElement.style.setProperty('--tema',cor);localStorage.setItem('lucy_tema',cor);}
  function toggleDark(){
   document.body.classList.toggle('dark');
   localStorage.setItem('lucy_dark',document.body.classList.contains('dark'));
