@@ -36,7 +36,7 @@ def home():
 def chat():
     user_msg = request.json.get('message','')
     response = client.chat.completions.create(
-        model="openai/gpt-oss-120b"
+        model="openai/gpt-oss-120b",
         messages=[
             {"role": "system", "content": "Você é a Lucy, uma assistente pessoal brasileira, carinhosa e prestativa."},
             {"role": "user", "content": user_msg}
