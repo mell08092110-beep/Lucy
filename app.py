@@ -121,7 +121,7 @@ async function enviarMsg(){
   try{
     let r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m, historico :memoria })});
     let d=await r.json();
-    loading.textContent=d.reply||'Sem resposta'memoria.push({role:'assistant',content:d.reply});localStorage.setItem('lucy_mem',JSON.stringify(memoria));
+    loading.textContent=d.reply||'Sem resposta';memoria.push.({role:'assistant',content:d.reply});localStorage.setItem('lucy_mem',JSON.stringify(memoria));
   }catch(e){
     loading.textContent='Erro ao conectar. Tenta de novo.';
   }
