@@ -87,7 +87,7 @@ body.dark .input-area{border-color:#333}
 </div>
 
 <script>
-let historico = JSON.parse(localStorage.getItem('lucy_hist')||'[]');
+let historico = JSON.parse(localStorage.getItem('lucy_hist')||'[]');let memoria=JSON.parse(localStorage.getItem('lucy_mem')||'[]');
 function renderHistory(){
   let h=document.getElementById('history');
   h.innerHTML='';
@@ -119,9 +119,9 @@ async function enviarMsg(){
   input.value='';
   let loading=addMsg('Lucy está digitando...','lucy');
   try{
-    let r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m})});
+    let r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m, historico :memoria })});
     let d=await r.json();
-    loading.textContent=d.reply||'Sem resposta';
+    loading.textContent=d.reply||'Sem resposta'memoria.push({role:'assistant',content:d.reply});localStorage.setItem('lucy_mem',JSON.stringify(memoria));
   }catch(e){
     loading.textContent='Erro ao conectar. Tenta de novo.';
   }
