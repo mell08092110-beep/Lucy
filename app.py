@@ -82,7 +82,7 @@ body.dark .input-area{border-color:#333}
 <div id="chat"></div>
 <div class="input-area">
 <input id="msg" placeholder="Fala com a Lucy..." onkeydown="if(event.key==='Enter')send()">
-<button class="send" onclick="send()">Enviar</button>
+<button type="button" class="send" onclick=" enviarMsg()">Enviar 
 </div>
 </div>
 
@@ -108,7 +108,7 @@ function addMsg(texto,classe){
   c.scrollTop=c.scrollHeight;
   return d;
 }
-async function send(){
+async function enviarMsg(){
   let input=document.getElementById('msg');
   let m=input.value.trim();
   if(!m) return;
