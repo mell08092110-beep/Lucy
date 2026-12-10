@@ -54,9 +54,11 @@ button { background:var(--accent); color:white; border:none; padding:10px 16px; 
 <header><h1>👑 Lucy ✨</h1><button onclick="toggleMenu()">☰</button></header>
 <div id="menu">
 <h3>🎀 Temas</h3>
-<span class="cor" style="background:#ff6fb5" onclick="mudarCor('#ff6fb5','#ffb3d9')"></span>
-<span class="cor" style="background:#b388ff" onclick="mudarCor('#b388ff','#e1bee7')"></span>
-<span class="cor" style="background:#64b5f6" onclick="mudarCor('#64b5f6','#bbdefb')"></span>
+<span class="cor" style="background:#ff6fb5" onclick="mudarCor('#ff6fb5','#ffb3d9')">💗</span>
+<span class="cor" style="background:#b388ff" onclick="mudarCor('#b388ff','#e1bee7')">💜</span>
+<span class="cor" style="background:#333" onclick="mudarCor('#333','#9e9e9e')">🖤</span>
+<span class="cor" style="background:#66bb6a" onclick="mudarCor('#66bb6a','#c8e6c9')">💚</span>
+<span class="cor" style="background:#64b5f6" onclick="mudarCor('#64b5f6','#bbdefb')">💙</span>
 <br><br><button onclick="toggleDark()">🌙 Modo escuro / claro</button><br><br>
 <button onclick="toggleMenu()">Fechar</button>
 </div>
