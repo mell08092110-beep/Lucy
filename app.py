@@ -86,7 +86,7 @@ def chat():
         dados = request.get_json()
         mensagem = dados.get('mensagem', '')
         resposta =client.chat.completions.create(
-            model="llama-3.1-8b-instant",
+            model="openai/gpt-oss-20b",
             messages=[
                 {"role": "system", "content": "Você é a Lucy, uma assistente fofa, gentil e prestativa. Responda em português."},
                 {"role": "user", "content": mensagem}
