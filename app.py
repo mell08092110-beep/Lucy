@@ -36,3 +36,65 @@ button { background:var(--accent); color:white; border:none; padding:10px 16px; 
 .input-area input { flex:1; padding:12px 16px; border-radius:999px; border:2px solid var(--border); background:white; color:#7a2e5a; outline:none; font-size:16px; }
 body.dark .input-area input { background:#2b1626; color:#ffd6ea; }
 #menu { position:fixed; top:
+header { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:white; padding:14px; display:flex; justify-content:space-between; align-items:center; }
+header h1 { margin:0; font-size:22px; }
+button { background:var(--accent); color:white; border:none; padding:10px 16px; border-radius:999px; cursor:pointer; font-weight:bold; }
+#chat { flex:1; overflow-y:auto; padding:16px; padding-bottom:90px; display:flex; flex-direction:column; gap:10px; }
+.msg { max-width:80%; padding:12px 16px; border-radius:22px; line-height:1.4; }
+.user { align-self:flex-end; background:var(--bubble-user); color:white; }
+.bot { align-self:flex-start; background:var(--bubble-bot); color:var(--text); border:1px solid var(--border); }
+.input-area { position:fixed; bottom:0; left:0; right:0; display:flex; gap:10px; padding:12px; background:var(--panel); border-top:2px solid var(--border); z-index:999; }
+.input-area input { flex:1; padding:12px 16px; border-radius:999px; border:2px solid var(--border); font-size:16px; }
+#menu { position:fixed; top:0; right:-280px; width:260px; height:100dvh; background:var(--panel); padding:20px; transition:.3s; z-index:1000; }
+#menu.aberto { right:0; }
+.cor { width:38px; height:38px; border-radius:50%; border:3px solid white; cursor:pointer; display:inline-block; margin:4px; }
+</style>
+</head>
+<body>
+<header><h1>👑 Lucy ✨</h1><button onclick="toggleMenu()">☰</button></header>
+<div id="menu">
+<h3>🎀 Temas</h3>
+<span class="cor" style="background:#ff6fb5" onclick="mudarCor('#ff6fb5','#ffb3d9')"></span>
+<span class="cor" style="background:#b388ff" onclick="mudarCor('#b388ff','#e1bee7')"></span>
+<span class="cor" style="background:#64b5f6" onclick="mudarCor('#64b5f6','#bbdefb')"></span>
+<br><br><button onclick="toggleDark()">🌙 Modo escuro / claro</button><br><br>
+<button onclick="toggleMenu()">Fechar</button>
+</div>
+<div id="chat"></div>
+<div class="input-area">
+<input id="texto" placeholder="Digite sua mensagem, princesa... 💖" onkeydown="if(event.key==='Enter') enviar()">
+<button onclick="enviar()">Enviar 💌</button>
+</div>
+<script>
+function toggleMenu(){document.getElementById('menu').classList.toggle('aberto');}
+function toggleDark(){document.body.classList.toggle('dark');}
+function mudarCor(a,b){document.documentElement.style.setProperty('--accent',a);document.documentElement.style.setProperty('--accent2',b);document.documentElement.style.setProperty('--bubble-user',a);}
+function addMsg(t,c){const d=document.createElement('div');d.className='msg '+c;d.innerText=t;document.getElementById('chat').appendChild(d);}
+async function enviar(){const i=document.getElementById('texto');const m=i.value.trim();if(!m)return;addMsg(m,'user');i.value='';addMsg('Digitando... ✨','bot');const b=document.querySelectorAll('.bot');const u=b[b.length-1];try{const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensagem:m})});const d=await r.json();u.innerText=d.resposta||d.erro||'Sem resposta';}catch(e){u.innerText='Erro de conexão 💔';}}
+addMsg('Olá! Eu sou a Lucy 👑✨ Como posso te ajudar hoje?','bot');
+</script>
+</body>
+</html>
+"""
+@app.route('/')
+def home():
+    return HTML
+
+@app.route('/chat', methods=['POST'])
+def chat():
+    try:
+                dados = request.get_json()
+        mensagem = dados.get('mensagem', '')
+        resposta =client.chat.completions.create(
+            model="llama-3.3-70b-versatile",
+            messages=[
+                {"role": "system", "content": "Você é a Lucy, uma assistente fofa, gentil e prestativa. Responda em português."},
+                {"role": "user", "content": mensagem}
+            ]
+        )
+        return jsonify({"resposta": resposta.choices[0].message.content})
+    except Exception as e:
+        return jsonify({"erro": str(e)}), 500
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))
