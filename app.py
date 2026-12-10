@@ -45,8 +45,8 @@ button { background:var(--accent); color:white; border:none; padding:10px 16px; 
 .bot { align-self:flex-start; background:var(--bubble-bot); color:var(--text); border:1px solid var(--border); }
 .input-area { position:fixed; bottom:0; left:0; right:0; display:flex; gap:10px; padding:12px; background:var(--panel); border-top:2px solid var(--border); z-index:999; }
 .input-area input { flex:1; padding:12px 16px; border-radius:999px; border:2px solid var(--border); font-size:16px; }
-#menu { position:fixed; top:0; right:-280px; width:260px; height:100dvh; background:var(--panel); padding:20px; transition:.3s; z-index:1000; }
-#menu.aberto { right:0; }
+#menu { display:none; position:fixed; top:0; right:0; width:260px; height:100dvh; background:var(--panel); padding:20px; z-index:1000; }
+#menu.aberto { display:block; }
 .cor { width:38px; height:38px; border-radius:50%; border:3px solid white; cursor:pointer; display:inline-block; margin:4px; }
 </style>
 </head>
