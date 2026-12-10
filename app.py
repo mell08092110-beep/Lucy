@@ -83,7 +83,7 @@ def home():
 @app.route('/chat', methods=['POST'])
 def chat():
     try:
-                dados = request.get_json()
+        dados = request.get_json()
         mensagem = dados.get('mensagem', '')
         resposta =client.chat.completions.create(
             model="llama-3.3-70b-versatile",
