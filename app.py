@@ -35,7 +35,7 @@ button { background:var(--accent); color:white; border:none; padding:10px 16px; 
 .input-area { position:fixed; bottom:0; left:0; right:0; display:flex; gap:10px; padding:12px; background:var(--panel); border-top:2px solid var(--border); z-index:999; }
 .input-area input { flex:1; padding:12px 16px; border-radius:999px; border:2px solid var(--border); background:white; color:#7a2e5a; outline:none; font-size:16px; }
 body.dark .input-area input { background:#2b1626; color:#ffd6ea; }
-#menu { position:fixed; top:
+
 header { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:white; padding:14px; display:flex; justify-content:space-between; align-items:center; }
 header h1 { margin:0; font-size:22px; }
 button { background:var(--accent); color:white; border:none; padding:10px 16px; border-radius:999px; cursor:pointer; font-weight:bold; }
