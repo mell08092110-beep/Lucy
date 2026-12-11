@@ -50,9 +50,13 @@ button { background:var(--accent); color:white; border:none; padding:10px 16px; 
 .cor { width:38px; height:38px; border-radius:50%; border:3px solid white; cursor:pointer; display:inline-block; margin:4px; } 
 #frufru{position:fixed;top:60px;left:0;width:100%;text-align:center;font-size:22px;pointer-events:none;z-index:5;animation:flutuar 3s infinite;}
 @keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+#chuva{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:hidden;}
+.estrela{position:absolute;top:-20px;animation:cair 4s linear infinite;font-size:18px;}
+@keyframes cair{to{transform:translateY(110vh) rotate(360deg);}}
 </style>
 </head>
 <body>
+<div id="chuva"></div>
 <header><h1>👑 Lucy ✨</h1><button onclick="toggleMenu()">☰</button></header>
 <div id="menu">
 <h3>🎀 Temas</h3>
@@ -73,7 +77,8 @@ button { background:var(--accent); color:white; border:none; padding:10px 16px; 
 <script>
 function toggleMenu(){document.getElementById('menu').classList.toggle('aberto');}
 function toggleDark(){document.body.classList.toggle('dark');}
-function mudarCor(a,b){document.documentElement.style.setProperty('--accent',a);document.documentElement.style.setProperty('--accent2',b);document.documentElement.style.setProperty('--bubble-user',a);let e = {'#ff6fb5':'💗 ✨ 👑 ✨ 💗','#b388ff':'💜 ⭐ 👑 ⭐ 💜','#333':'🖤 ✨ 👑 ✨ 🖤','#66bb6a':'💚 🍀 👑 🍀 💚','#64b5f6':'💙 🫧 👑 🫧 💙'}; if(e[a]) document.getElementById('frufru').innerText = e[a];}
+function mudarCor(a,b){document.documentElement.style.setProperty('--accent',a);document.documentElement.style.setProperty('--accent2',b);document.documentElement.style.setProperty('--bubble-user',a);let e = {'#ff6fb5':'💗 ✨ 👑 ✨ 💗','#b388ff':'💜 ⭐ 👑 ⭐ 💜','#333':'🖤 ✨ 👑 ✨ 🖤','#66bb6a':'💚 🍀 👑 🍀 💚','#64b5f6':'💙 🫧 👑 🫧 💙'}; if(e[a]) document.getElementById('frufru').innerText = e[a];
+document.getElementById('chuva').innerHTML='';for(let i=0;i<15;i++){let s=document.createElement('span');s.className='estrela';s.innerText=a=='#333'?'✨':a=='#ff6fb5'?'💗':a=='#b388ff'?'⭐':a=='#66bb6a'?'🍀':'🫧';s.style.left=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';document.getElementById('chuva').appendChild(s);}}
 
 function addMsg(t,c){const d=document.createElement('div');d.className='msg '+c;d.innerText=t;document.getElementById('chat').appendChild(d);}
 async function enviar(){const i=document.getElementById('texto');const m=i.value.trim();if(!m)return;addMsg(m,'user');i.value='';addMsg('Digitando... ✨','bot');const b=document.querySelectorAll('.bot');const u=b[b.length-1];try{const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensagem:m})});const d=await r.json();u.innerText=d.resposta||d.erro||'Sem resposta';}catch(e){u.innerText='Erro de conexão 💔';}}
