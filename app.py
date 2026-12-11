@@ -19,9 +19,9 @@ HTML = """
   --bubble-user: #ff6fb5; --bubble-bot: #ffffff; --border: #ffc2dd;
 }
 body.dark {
-  --bg: #2b1626; --panel: #3d1f36; --text: #ffd6ea;
-  --accent: #ff8fc7; --accent2: #ff6fb5;
-  --bubble-user: #ff6fb5; --bubble-bot: #4a2742; --border: #6b3a5e;
+  --bg: #000000; --panel: #1a1a1a; --text: #ffffff;
+--accent: #333333; --accent2: #555555;
+--bubble-user: #333333; --bubble-bot: #222222; --border: #444444;
 }
 * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
 body { margin:0; background:var(--bg); color:var(--text); height:100dvh; display:flex; flex-direction:column; }
@@ -51,15 +51,15 @@ button { background:var(--accent); color:white; border:none; padding:10px 16px; 
 #frufru{position:fixed;top:60px;left:0;width:100%;text-align:center;font-size:22px;pointer-events:none;z-index:5;animation:flutuar 3s infinite;}
 @keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 #chuva{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:hidden;}
-.estrela{position:absolute;top:-20px;animation:cair 4s linear infinite;font-size:18px;}
+.estrela{position:absolute;top:-20px;animation:cair 4s linear infinite;font-size:18px;color:#E8E8E8;text-shadow:0 0 8px white;}
 @keyframes cair{to{transform:translateY(110vh) rotate(360deg);}}
-#lua{position:fixed;top:60px;right:10px;font-size:110px;z-index:3;filter:drop-shadow(0 0 20px white) drop-shadow(0 0 40px #fff9c4);animation:girando 6s linear infinite;}
-@keyframes girando{to{transform:rotate(360deg);}}
+#lua{position:fixed;top:70px;right:15px;font-size:60px;z-index:0;pointer-events:none;filter:drop-shadow(0 0 12px white);}
+
 </style>
 </head>
 <body>
 <div id="chuva"></div>
-<div id="lua">✨🌙✨</div>
+<div id="lua">🌕</div>
 <header><h1>👑 Lucy ✨</h1><button onclick="toggleMenu()">☰</button></header>
 <div id="menu">
 <h3>🎀 Temas</h3>
@@ -81,7 +81,7 @@ button { background:var(--accent); color:white; border:none; padding:10px 16px; 
 function toggleMenu(){document.getElementById('menu').classList.toggle('aberto');}
 function toggleDark(){document.body.classList.toggle('dark');}
 function mudarCor(a,b){document.documentElement.style.setProperty('--accent',a);document.documentElement.style.setProperty('--accent2',b);document.documentElement.style.setProperty('--bubble-user',a);let e = {'#ff6fb5':'💗 ✨ 👑 ✨ 💗','#b388ff':'💜 ⭐ 👑 ⭐ 💜','#333':'🖤 ✨ 👑 ✨ 🖤','#66bb6a':'💚 🍀 👑 🍀 💚','#64b5f6':'💙 🫧 👑 🫧 💙'}; if(e[a]) document.getElementById('frufru').innerText = e[a];
-document.getElementById('chuva').innerHTML='';for(let i=0;i<15;i++){let s=document.createElement('span');s.className='estrela';s.innerText=a=='#333'?'✨':a=='#ff6fb5'?'💗':a=='#b388ff'?'⭐':a=='#66bb6a'?'🍀':'🫧';s.style.left=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';document.getElementById('chuva').appendChild(s);}}
+document.getElementById('chuva').innerHTML='';for(let i=0;i<15;i++){let s=document.createElement('span');s.className='estrela';s.innerText=a=='#333'?'✦':a=='#ff6fb5'?'💗':a=='#b388ff'?'⭐':a=='#66bb6a'?'🍀':'🫧';s.style.left=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';document.getElementById('chuva').appendChild(s);}}
 if(a=='#333'){document.body.style.background='radial-gradient(circle at 20% 30%, white 1px, transparent 1px), radial-gradient(circle at 70% 60%, white 1px, transparent 1px), radial-gradient(circle at 40% 80%, white 1px, transparent 1px), #000';document.body.style.backgroundSize='100px 100px, 150px 150px, 80px 80px';}else{document.body.style.background='';}
 
 function addMsg(t,c){const d=document.createElement('div');d.className='msg '+c;d.innerText=t;document.getElementById('chat').appendChild(d);}
