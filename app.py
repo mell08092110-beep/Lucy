@@ -53,10 +53,13 @@ button { background:var(--accent); color:white; border:none; padding:10px 16px; 
 #chuva{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:hidden;}
 .estrela{position:absolute;top:-20px;animation:cair 4s linear infinite;font-size:18px;}
 @keyframes cair{to{transform:translateY(110vh) rotate(360deg);}}
+#lua{position:fixed;top:60px;right:10px;font-size:110px;z-index:3;filter:drop-shadow(0 0 20px white) drop-shadow(0 0 40px #fff9c4);animation:girando 6s linear infinite;}
+@keyframes girando{to{transform:rotate(360deg);}}
 </style>
 </head>
 <body>
 <div id="chuva"></div>
+<div id="lua">✨🌙✨</div>
 <header><h1>👑 Lucy ✨</h1><button onclick="toggleMenu()">☰</button></header>
 <div id="menu">
 <h3>🎀 Temas</h3>
