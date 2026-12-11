@@ -47,7 +47,9 @@ button { background:var(--accent); color:white; border:none; padding:10px 16px; 
 .input-area input { flex:1; padding:12px 16px; border-radius:999px; border:2px solid var(--border); font-size:16px; }
 #menu { display:none; position:fixed; top:0; right:0; width:260px; height:100dvh; background:var(--panel); padding:20px; z-index:1000; }
 #menu.aberto { display:block; }
-.cor { width:38px; height:38px; border-radius:50%; border:3px solid white; cursor:pointer; display:inline-block; margin:4px; }
+.cor { width:38px; height:38px; border-radius:50%; border:3px solid white; cursor:pointer; display:inline-block; margin:4px; } 
+#frufru{position:fixed;top:60px;left:0;width:100%;text-align:center;font-size:22px;pointer-events:none;z-index:5;animation:flutuar 3s infinite;}
+@keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 </style>
 </head>
 <body>
@@ -62,6 +64,7 @@ button { background:var(--accent); color:white; border:none; padding:10px 16px; 
 <br><br><button onclick="toggleDark()">🌙 Modo escuro / claro</button><br><br>
 <button onclick="toggleMenu()">Fechar</button>
 </div>
+<div id="frufru">💗 ✨ 👑 ✨ 💗</div>
 <div id="chat"></div>
 <div class="input-area">
 <input id="texto" placeholder="Digite sua mensagem, princesa... 💖" onkeydown="if(event.key==='Enter') enviar()">
@@ -70,7 +73,8 @@ button { background:var(--accent); color:white; border:none; padding:10px 16px; 
 <script>
 function toggleMenu(){document.getElementById('menu').classList.toggle('aberto');}
 function toggleDark(){document.body.classList.toggle('dark');}
-function mudarCor(a,b){document.documentElement.style.setProperty('--accent',a);document.documentElement.style.setProperty('--accent2',b);document.documentElement.style.setProperty('--bubble-user',a);}
+function mudarCor(a,b){document.documentElement.style.setProperty('--accent',a);document.documentElement.style.setProperty('--accent2',b);document.documentElement.style.setProperty('--bubble-user',a);let e = {'#ff6fb5':'💗 ✨ 👑 ✨ 💗','#b388ff':'💜 ⭐ 👑 ⭐ 💜','#333':'🖤 ✨ 👑 ✨ 🖤','#66bb6a':'💚 🍀 👑 🍀 💚','#64b5f6':'💙 🫧 👑 🫧 💙'}; if(e[a]) document.getElementById('frufru').innerText = e[a];}
+
 function addMsg(t,c){const d=document.createElement('div');d.className='msg '+c;d.innerText=t;document.getElementById('chat').appendChild(d);}
 async function enviar(){const i=document.getElementById('texto');const m=i.value.trim();if(!m)return;addMsg(m,'user');i.value='';addMsg('Digitando... ✨','bot');const b=document.querySelectorAll('.bot');const u=b[b.length-1];try{const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensagem:m})});const d=await r.json();u.innerText=d.resposta||d.erro||'Sem resposta';}catch(e){u.innerText='Erro de conexão 💔';}}
 addMsg('Olá! Eu sou a Lucy 👑✨ Como posso te ajudar hoje?','bot');
